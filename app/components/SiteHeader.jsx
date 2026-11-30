@@ -47,7 +47,7 @@ export default function SiteHeader() {
         <span>CLASSIC FORD<small>THE HERITAGE COLLECTION</small></span>
       </Link>
       <button className="menu-toggle" id="menuToggle" type="button"
-        aria-label={open ? "Close navigation" : "Open navigation"} aria-controls="mainNav" aria-expanded={open}
+        aria-label={open ? "Close navigation" : "Open navigation"} aria-controls="mainNav" aria-expanded={open} data-react-managed="true"
         onClick={() => setOpen(value => !value)}>☰</button>
       <nav className={`main-nav${open ? " open" : ""}`} id="mainNav" aria-label="Main navigation">
         {links.map(link => (
