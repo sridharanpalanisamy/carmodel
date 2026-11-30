@@ -55,7 +55,6 @@ export default function FordDashboardOverview() {
   const archiveMatches = archiveSearch.trim() ? fordNameplates.filter(model => model.name.toLowerCase().includes(archiveSearch.trim().toLowerCase())).slice(0, 5) : [];
   const leadingCategory = [...directoryStats.counts].sort((a, b) => b.count - a.count)[0];
   const leadingDecade = [...directoryStats.decades].sort((a, b) => b.count - a.count)[0];
-  const maxDecade = Math.max(...directoryStats.decades.map(item => item.count), 1);
   const categoryTotal = directoryStats.counts.reduce((sum, item) => sum + item.count, 0);
   const categoryDonut = directoryStats.counts.reduce((parts, item, index) => {
     const start = parts.total;
@@ -103,7 +102,7 @@ export default function FordDashboardOverview() {
           </article>
           <article className="ford-command-panel">
             <div className="ford-command-panel-head"><div><span>02 / HISTORICAL SPREAD</span><h3>First listed model year</h3></div><small>By decade</small></div>
-            <div className="ford-command-decade-chart" aria-label="Nameplate counts by decade. Select a bar to explore the nearest heritage milestone.">{directoryStats.decades.map(item=><Link href={"/heritage/?year="+item.label.slice(0,4)} className="ford-command-decade ford-command-decade-link" key={item.label} aria-label={item.label+": "+item.count+" nameplates. Open the heritage timeline around this decade."} title={item.label+" — "+item.count+" nameplates"}><div className="ford-command-decade-bar"><i style={{height:(item.count/maxDecade*100)+"%"}}/></div><b>{item.count}</b><span>{item.label}</span></Link>)}</div>
+            <div className="ford-command-decade-grid" aria-label="Nameplate counts by decade. Select a decade to explore its heritage timeline." style={{display:"grid",gridTemplateColumns:"repeat(auto-fit, minmax(76px, 1fr))",gap:"8px"}}>{directoryStats.decades.map(item=><Link href={"/heritage/?year="+item.label.slice(0,4)} key={item.label} aria-label={item.label+": "+item.count+" nameplates. Open the heritage timeline around this decade."} title={item.label+" — "+item.count+" nameplates"} style={{display:"flex",flexDirection:"column",gap:"5px",justifyContent:"center",minHeight:"70px",padding:"10px",background:"#fbf8f5",border:"1px solid #e6ddd6",borderRadius:"4px",color:"inherit",textDecoration:"none"}}><span style={{fontSize:"10px",letterSpacing:"1px",color:"#82766e"}}>{item.label}</span><b style={{fontSize:"22px",lineHeight:1.1}}>{item.count}</b><small style={{fontSize:"9px",color:"#82766e"}}>nameplates</small></Link>)}</div>
             <p className="ford-command-chart-note">Uses the first four-digit year shown in each directory entry; this is a directory overview, not a count of vehicles produced.</p>
           </article>
         </div>
