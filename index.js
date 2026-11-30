@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const toggle = document.getElementById("menuToggle");
   const nav = document.getElementById("mainNav");
-  if (toggle && nav) {
+  if (toggle && nav && toggle.dataset.reactManaged !== "true") {
     toggle.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
