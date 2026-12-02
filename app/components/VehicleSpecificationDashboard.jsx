@@ -75,13 +75,13 @@ export default function VehicleSpecificationDashboard() {
           </div>
           <p className="spec-chart-caption">Paired radial comparison · maximum reference scale 5.0 L</p>
         </article>
-        <article className="spec-chart spec-chart-columns">
+        <article className="spec-chart spec-chart-power-points">
           <div className="spec-chart-title"><span>Engine power</span><strong>HP / OUTPUT</strong></div>
-          <div className="spec-column-chart">
-            {[left,right].map((item,index)=>{const value=item.power;const height=value==null?0:Math.max(3,value/metricMax.power*100);return <div className="spec-column-item" key={item.name}><div className="spec-column-value">{value==null?"Not available":value+" hp"}</div><div className={"spec-column "+(index===1?"alt":"")} style={{height:height+"%"}}></div><strong>{item.name}</strong></div>;})}
-            <div className="spec-column-axis"><span>0</span><span>175</span><span>350 hp</span></div>
+          <div className="spec-power-point-chart">
+            <div className="spec-power-point-axis"><span>0</span><span>175</span><span>350 hp</span></div>
+            {[left,right].map((item,index)=>{const value=item.power;const position=value==null?0:Math.min(100,value/metricMax.power*100);return <div className="spec-power-point-row" key={item.name}><strong>{item.name}</strong><div className="spec-power-point-track"><i className={index===1?"alt":""} style={{left:position+"%"}}/></div><b>{value==null?"Not available":value+" hp"}</b></div>;})}
           </div>
-          <p className="spec-chart-caption">Vertical columns · common scale 0–350 hp</p>
+          <p className="spec-chart-caption">Point plot · common scale 0–350 hp</p>
         </article>
         <article className="spec-chart spec-chart-dumbbell">
           <div className="spec-chart-title"><span>Engine torque</span><strong>LB-FT / PULL</strong></div>
